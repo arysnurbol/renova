@@ -16,6 +16,7 @@ const categories = Object.keys({
   chairs: 1,
   beds: 1,
   commercial: 1,
+  custom: 1,
 } satisfies Record<WorkCategory, number>) as WorkCategory[];
 
 export function Portfolio({ locale, dict }: { locale: Locale; dict: Dict }) {
@@ -60,13 +61,25 @@ export function Portfolio({ locale, dict }: { locale: Locale; dict: Dict }) {
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[7fr_5fr]">
           <figure>
-            <BeforeAfter
-              key={current.slug}
-              slug={current.slug}
-              alt={current.alt[locale]}
-              labels={dict.labels}
-              sizes="(min-width: 1024px) 58vw, 100vw"
-            />
+            {current.photoOnly ? (
+              <div className="relative aspect-[3/2] w-full overflow-hidden bg-sand">
+                <Image
+                  src={`/works/${current.slug}.webp`}
+                  alt={current.alt[locale]}
+                  fill
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              <BeforeAfter
+                key={current.slug}
+                slug={current.slug}
+                alt={current.alt[locale]}
+                labels={dict.labels}
+                sizes="(min-width: 1024px) 58vw, 100vw"
+              />
+            )}
             <figcaption className="mt-3 text-sm text-sand">{current.alt[locale]}</figcaption>
           </figure>
 
@@ -84,7 +97,7 @@ export function Portfolio({ locale, dict }: { locale: Locale; dict: Dict }) {
                     }}
                     className="relative block aspect-[3/2] w-full overflow-hidden opacity-70 transition-opacity hover:opacity-100 aria-pressed:opacity-100 aria-pressed:outline-2 aria-pressed:outline-gold"
                   >
-                    <Image src={`/works/${work.slug}-after.webp`} alt="" fill sizes="(min-width: 1024px) 13vw, 30vw" className="object-cover" />
+                    <Image src={`/works/${work.slug}${work.photoOnly ? "" : "-after"}.webp`} alt="" fill sizes="(min-width: 1024px) 13vw, 30vw" className="object-cover" />
                   </button>
                 </li>
               ))}

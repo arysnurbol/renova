@@ -1,10 +1,12 @@
 // Реальные работы цеха. Кадры режет scripts/prepare-images.mjs.
-export type WorkCategory = "sofas" | "corner" | "sets" | "chairs" | "beds" | "commercial";
+export type WorkCategory = "sofas" | "corner" | "sets" | "chairs" | "beds" | "commercial" | "custom";
 
 export type Work = {
   slug: string;
   category: WorkCategory;
   alt: { ru: string; kk: string };
+  // Нет снимка «до»: показываем фото без слайдера.
+  photoOnly?: boolean;
 };
 
 export const works: Work[] = [
@@ -200,12 +202,10 @@ export const works: Work[] = [
       kk: "Қара шынтақшалы диван: сұр мата мен жарылған әрлеу ашық түсті қаптамаға ауыстырылған",
     },
   },
-];
-
-// Работы без снимка «до»: показываем отдельным блоком, а не в слайдере.
-export const finishedWorks: Pick<Work, "slug" | "alt">[] = [
   {
     slug: "cafe-chairs-ivory",
+    category: "commercial",
+    photoOnly: true,
     alt: {
       ru: "Светлые кресла для заведения, ещё в защитной плёнке",
       kk: "Мекемеге арналған ашық түсті креслолар, әлі қорғаныс қабығында",
@@ -213,6 +213,8 @@ export const finishedWorks: Pick<Work, "slug" | "alt">[] = [
   },
   {
     slug: "cafe-bench-grey",
+    category: "commercial",
+    photoOnly: true,
     alt: {
       ru: "Длинный диван в серой ткани вдоль стены кафе",
       kk: "Кафе қабырғасының бойындағы сұр матадан жасалған ұзын диван",
@@ -220,6 +222,8 @@ export const finishedWorks: Pick<Work, "slug" | "alt">[] = [
   },
   {
     slug: "cafe-armchair-grey",
+    category: "commercial",
+    photoOnly: true,
     alt: {
       ru: "Кресло с деревянным каркасом и серой обивкой у столика в кафе",
       kk: "Кафедегі үстел жанындағы ағаш қаңқалы, сұр қаптамалы кресло",
@@ -227,17 +231,11 @@ export const finishedWorks: Pick<Work, "slug" | "alt">[] = [
   },
   {
     slug: "beds-sand-headboards",
+    category: "custom",
+    photoOnly: true,
     alt: {
       ru: "Две кровати с мягким изголовьем в песочной ткани",
       kk: "Құм түсті матамен қапталған жұмсақ басты екі төсек",
     },
   },
 ];
-
-export const finishedVideo: Pick<Work, "slug" | "alt"> = {
-  slug: "cafe-hall",
-  alt: {
-    ru: "Видео без звука: светлые диваны и кресла в зале заведения",
-    kk: "Дыбыссыз бейне: мекеме залындағы ашық түсті дивандар мен креслолар",
-  },
-};
