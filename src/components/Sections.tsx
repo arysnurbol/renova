@@ -11,6 +11,8 @@ import logo from "../../public/brand/logo.png";
 
 type SectionProps = { locale: Locale; dict: Dict };
 
+const heroWork = works.find((work) => work.slug === "sofa-orange")!;
+
 const heading = "font-display text-5xl leading-none font-medium lg:text-7xl";
 
 export function Hero({ locale, dict }: SectionProps) {
@@ -45,8 +47,8 @@ export function Hero({ locale, dict }: SectionProps) {
       </div>
       <div className="flex flex-col bg-sand">
         <BeforeAfter
-          slug={works[0].slug}
-          alt={works[0].alt[locale]}
+          slug={heroWork.slug}
+          alt={heroWork.alt[locale]}
           labels={dict.labels}
           sizes="(min-width: 1024px) 58vw, 100vw"
           preload

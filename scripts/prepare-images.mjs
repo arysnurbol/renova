@@ -16,7 +16,7 @@ const WORKS = [
   { src: "19-39", slug: "large-corner-sofa", before: [0, 0.13, 1, 0.49], after: [0, 0.62, 1, 0.99] },
   { src: "19-19", slug: "sofa-brown-wood-arms", before: [0.03, 0.03, 0.97, 0.43], after: [0.03, 0.565, 0.97, 0.92] },
   { src: "19-25", slug: "long-sofa-beige", before: [0.02, 0.07, 0.98, 0.49], after: [0.02, 0.585, 0.98, 0.98] },
-  { src: "19-35", slug: "sofa-orange", before: [0.03, 0.01, 0.97, 0.49], after: [0.03, 0.51, 0.97, 0.99] },
+  { src: "19-35", slug: "sofa-orange", before: [0.2, 0.09, 0.995, 0.47], after: [0, 0.59, 1, 0.992] },
   { src: "19-37", slug: "sofa-light-tufted", before: [0, 0.1, 1, 0.49], after: [0, 0.6, 1, 0.985] },
   { src: "19-43", slug: "corner-sofa-grey", before: [0.03, 0.01, 0.97, 0.6], after: [0.03, 0.62, 0.97, 0.98] },
   { src: "19-20", slug: "leather-sofa-blue", before: [0.03, 0.03, 0.97, 0.43], after: [0.03, 0.565, 0.97, 0.92] },
