@@ -10,11 +10,11 @@ export const clientGroups = [
   },
   {
     key: "medical",
-    names: ["TM Clinic", "Dental Family", "Дару клиника"],
+    names: ["TM Clinic", "Dental Family", "Дару клиника", "МЦ Сауле"],
   },
   {
     key: "leisure",
-    names: ["Logo", "WB", "Топ Гэйм", "Skypark"],
+    names: ["Logo", "WB", "Топ Гэйм", "Skypark", "Меломан HomeVideo"],
   },
   {
     key: "hospitality",
@@ -22,6 +22,6 @@ export const clientGroups = [
   },
   {
     key: "business",
-    names: ["Жубанов университет", "Меломан HomeVideo", "МЦ Сауле", "ТОО BZ холдинг", "Helios", "АЙС"],
+    names: ["Жубанов университет", "ТОО BZ холдинг", "Helios", "АЙС"],
   },
 ] as const;

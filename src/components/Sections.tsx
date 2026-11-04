@@ -1,7 +1,7 @@
 import { business } from "@/config/business";
 import { clientGroups } from "@/content/clients";
 import { reviews } from "@/content/reviews";
-import { works } from "@/content/works";
+import { finishedVideo, finishedWorks, works } from "@/content/works";
 import type { Locale } from "@/i18n";
 import type { Dict } from "@/i18n/ru";
 import { MapPin, Phone, Plus } from "lucide-react";
@@ -66,6 +66,45 @@ export function Hero({ locale, dict }: SectionProps) {
           <ul className="flex flex-wrap gap-x-5 gap-y-1 border-t border-ink/25 pt-3 text-sm font-semibold">
             {t.trust.map((item) => (
               <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Finished({ locale, dict }: SectionProps) {
+  const t = dict.finished;
+  return (
+    <section aria-labelledby="finished-title" className="bg-night pb-16 text-ivory lg:pb-24">
+      <div className="page-x">
+        <h2 id="finished-title" className={heading}>
+          {t.title}
+        </h2>
+        <p className="mt-4 max-w-2xl text-sand">{t.text}</p>
+        <div className="mt-8 grid gap-6 lg:grid-cols-[7fr_5fr]">
+          <video
+            src={`/works/${finishedVideo.slug}.mp4`}
+            poster={`/works/${finishedVideo.slug}-poster.webp`}
+            aria-label={finishedVideo.alt[locale]}
+            controls
+            muted
+            playsInline
+            preload="none"
+            className="aspect-[3/2] w-full bg-ink object-cover"
+          />
+          <ul className="grid grid-cols-2 gap-2 lg:grid-rows-2">
+            {finishedWorks.map((work) => (
+              <li key={work.slug} className="relative aspect-[3/2] overflow-hidden bg-sand lg:aspect-auto">
+                <Image
+                  src={`/works/${work.slug}.webp`}
+                  alt={work.alt[locale]}
+                  fill
+                  sizes="(min-width: 1024px) 20vw, 50vw"
+                  className="object-cover"
+                />
+              </li>
             ))}
           </ul>
         </div>

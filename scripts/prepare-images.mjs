@@ -26,9 +26,19 @@ const WORKS = [
   { src: "19-44", slug: "headboard-tan", before: [0, 0.07, 1, 0.49], after: [0, 0.575, 1, 0.99] },
   { src: "19-33", slug: "headboard-beige", before: [0.02, 0.09, 0.98, 0.39], after: [0.02, 0.47, 0.98, 0.99] },
   { src: "19-46", slug: "booth-dark-leather", before: [0.02, 0.01, 0.98, 0.49], after: [0.02, 0.61, 0.98, 0.99] },
+  { hour: "16", src: "48-31", slug: "corner-sofa-teal", before: [0.004, 0.258, 0.49, 0.408], after: [0.004, 0.512, 0.998, 0.768] },
+  { hour: "16", src: "48-34", slug: "sofa-beige-dark-arms", before: [0.156, 0.255, 0.882, 0.478], after: [0.212, 0.484, 0.948, 0.707] },
 ];
 
-const input = (id) => `images/photo_2026-11-04_14-${id}.jpg`;
+// Фото без пары «до». Рамки убирают название заведения, лица и QR-коды оплаты.
+const FINISHED = [
+  { src: "48-38", slug: "beds-sand-headboards", box: [0.05, 0.18, 0.95, 1] },
+  { src: "48-42", slug: "cafe-bench-grey", box: [0, 0.47, 1, 0.97] },
+  { src: "48-45", slug: "cafe-armchair-grey", box: [0, 0.478, 1, 0.978] },
+  { src: "48-59", slug: "cafe-chairs-ivory", box: [0, 0.406, 1, 0.906] },
+];
+
+const input = (id, hour = "14") => `images/photo_2026-11-04_${hour}-${id}.jpg`;
 
 async function crop(file, box, out) {
   const { width, height } = await sharp(file).metadata();
@@ -45,9 +55,17 @@ await mkdir("public/works", { recursive: true });
 await mkdir("public/brand", { recursive: true });
 
 for (const work of WORKS) {
-  await crop(input(work.src), work.before, `public/works/${work.slug}-before.webp`);
-  await crop(input(work.src), work.after, `public/works/${work.slug}-after.webp`);
+  await crop(input(work.src, work.hour), work.before, `public/works/${work.slug}-before.webp`);
+  await crop(input(work.src, work.hour), work.after, `public/works/${work.slug}-after.webp`);
 }
+
+for (const work of FINISHED) {
+  await crop(input(work.src, "16"), work.box, `public/works/${work.slug}.webp`);
+}
+
+// Видео режется отдельно: кадр без названия заведения, лиц и пальца на объективе, без звука.
+// ffmpeg -i images/video_2026-11-04_16-48-49.mp4 -t 10.5 -vf crop=720:480:0:520 -an -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart public/works/cafe-hall.mp4
+// ffmpeg -ss 10 -i images/video_2026-11-04_16-48-49.mp4 -frames:v 1 -vf crop=720:480:0:520 -c:v libwebp -quality 80 public/works/cafe-hall-poster.webp
 
 // Логотип: wordmark для шапки и полная версия для подвала и JSON-LD.
 const logo = input("19-52");
