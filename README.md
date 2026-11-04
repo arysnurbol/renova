@@ -25,6 +25,7 @@ npm run images     # заново нарезать фото из images/
 | Тексты сайта и шаблон сообщения WhatsApp | `src/i18n/ru.ts`, `src/i18n/kk.ts` |
 | Работы, категории и описания фото | `src/content/works.ts` |
 | Рамки нарезки коллажей на до/после | `scripts/prepare-images.mjs` |
+| Компании-клиенты | `src/content/clients.ts` |
 | Отзывы (блок появится, когда массив не пуст) | `src/content/reviews.ts` |
 | Цвета и шрифтовые токены | `src/app/globals.css` |
 | События аналитики | `src/lib/analytics.ts`, `src/components/Analytics.tsx` |

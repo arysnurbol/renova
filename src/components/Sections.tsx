@@ -1,4 +1,5 @@
 import { business } from "@/config/business";
+import { clientGroups } from "@/content/clients";
 import { reviews } from "@/content/reviews";
 import { works } from "@/content/works";
 import type { Locale } from "@/i18n";
@@ -53,11 +54,50 @@ export function Hero({ locale, dict }: SectionProps) {
           sizes="(min-width: 1024px) 58vw, 100vw"
           preload
         />
-        <ul className="grid grow items-center gap-x-6 gap-y-2 px-4 py-6 font-display text-2xl leading-tight sm:grid-cols-3 lg:px-8 xl:text-3xl">
-          {t.trust.map((item) => (
-            <li key={item}>{item}</li>
+        <div className="flex grow flex-col justify-center gap-4 px-4 py-6 lg:px-8">
+          <dl className="grid grid-cols-3 gap-x-4">
+            {t.stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse">
+                <dt className="text-sm text-umber">{stat.label}</dt>
+                <dd className="font-display text-4xl leading-none font-medium sm:text-5xl">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 border-t border-ink/25 pt-3 text-sm font-semibold">
+            {t.trust.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Clients({ dict }: SectionProps) {
+  const t = dict.clients;
+  return (
+    <section aria-labelledby="clients-title" className="bg-night py-16 text-ivory lg:py-24">
+      <div className="page-x">
+        <h2 id="clients-title" className={heading}>
+          {t.title}
+        </h2>
+        <p className="mt-4 max-w-2xl text-sand">{t.text}</p>
+        <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {clientGroups.map((group) => (
+            <div key={group.key} className="border-t border-ivory/30 pt-4">
+              <h3 className="text-sm font-semibold text-gold">{t.groups[group.key]}</h3>
+              <ul className="mt-3 space-y-1 font-display text-2xl leading-snug">
+                {group.names.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
+        <WhatsappCta message={t.message} location="clients" variant="light" className="mt-10">
+          {t.cta}
+        </WhatsappCta>
       </div>
     </section>
   );

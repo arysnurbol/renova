@@ -2,7 +2,7 @@ import { WhatsappIcon } from "@/components/Cta";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { Portfolio } from "@/components/Portfolio";
-import { Fabrics, Faq, FinalCta, Footer, Hero, Process, Reviews, Services, WhyUs } from "@/components/Sections";
+import { Clients, Fabrics, Faq, FinalCta, Footer, Hero, Process, Reviews, Services, WhyUs } from "@/components/Sections";
 import { whatsappUrl } from "@/config/business";
 import { getDict, hasLocale } from "@/i18n";
 import { notFound } from "next/navigation";
@@ -21,6 +21,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <Hero {...props} />
         <Portfolio {...props} />
         <Services {...props} />
+        <Clients {...props} />
         <WhyUs {...props} />
         <Process {...props} />
         <Fabrics {...props} />
