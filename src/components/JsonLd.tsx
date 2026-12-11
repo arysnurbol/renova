@@ -15,6 +15,7 @@ export function JsonLd({ locale, dict }: { locale: Locale; dict: Dict }) {
     logo: `${siteUrl}/brand/logo.png`,
     image: `${siteUrl}/works/tufted-sofa-armchair-green-after.webp`,
     sameAs: [business.instagram, business.tiktok],
+    hasMap: business.mapUrl,
     inLanguage: locale,
     address: {
       "@type": "PostalAddress",

@@ -12,15 +12,17 @@ export const business = {
     street: { ru: "Акшокы, 2", kk: "Ақшоқы, 2" },
     district: { ru: "район ГМЗ", kk: "ГМЗ ауданы" },
   },
-  mapUrl: "https://2gis.kz/aktobe/search/%D0%90%D0%BA%D1%88%D0%BE%D0%BA%D1%8B%202",
+  mapUrl: "https://2gis.kz/aktobe/firm/70000001060006075",
   hours: null as null | { ru: string; kk: string; schema: string },
 };
 
-const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
+// Пока свой домен не задан, берём продакшен-адрес Vercel (например renova-liard.vercel.app).
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL || (vercelUrl && `https://${vercelUrl}`);
 
 export const siteUrl = configuredUrl || "http://localhost:3000";
-// Без настоящего домена сайт не индексируется, чтобы в выдачу не попал тестовый адрес.
-export const indexable = Boolean(configuredUrl);
+// Индексируется только продакшен с известным адресом: превью-деплои и локальный запуск закрыты.
+export const indexable = Boolean(configuredUrl) && (process.env.VERCEL_ENV ?? "production") === "production";
 
 export const whatsappUrl = (text: string) =>
   `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(text)}`;
