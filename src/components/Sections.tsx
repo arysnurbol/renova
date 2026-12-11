@@ -1,5 +1,6 @@
 import { business } from "@/config/business";
 import { clientGroups } from "@/content/clients";
+import { priceGroups } from "@/content/prices";
 import { reviews } from "@/content/reviews";
 import { works } from "@/content/works";
 import type { Locale } from "@/i18n";
@@ -141,6 +142,41 @@ export function Services({ dict }: SectionProps) {
             </article>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function Prices({ locale, dict }: SectionProps) {
+  const t = dict.prices;
+  return (
+    <section id="prices" aria-labelledby="prices-title" className="bg-sand py-16 lg:py-24">
+      <div className="page-x">
+        <h2 id="prices-title" className={heading}>
+          {t.title}
+        </h2>
+        <p className="mt-4 max-w-2xl text-umber">{t.text}</p>
+        <div className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {priceGroups.map((group) => (
+            <div key={group.title.ru}>
+              <h3 className="border-b-2 border-ink pb-2 font-display text-2xl font-medium">{group.title[locale]}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item.name.ru} className="flex items-baseline justify-between gap-4 border-b border-ink/15 py-2.5">
+                    <span>{item.name[locale]}</span>
+                    <span className="font-semibold whitespace-nowrap">
+                      {t.from.replace("{price}", `${item.from.toLocaleString("ru-RU")} ₸`)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 max-w-2xl text-sm text-umber">{t.note}</p>
+        <WhatsappCta message={dict.whatsappMessage} location="prices" className="mt-6">
+          {t.cta}
+        </WhatsappCta>
       </div>
     </section>
   );
@@ -348,6 +384,7 @@ export function Footer({ locale, dict }: SectionProps) {
           <h2 className="mb-2 font-semibold">{t.navigation}</h2>
           <ul>
             <li><a href={`/${locale}#services`} className={linkClass}>{dict.nav.services}</a></li>
+            <li><a href={`/${locale}#prices`} className={linkClass}>{dict.nav.prices}</a></li>
             <li><a href={`/${locale}#portfolio`} className={linkClass}>{dict.nav.portfolio}</a></li>
             <li><a href={`/${locale}#about`} className={linkClass}>{dict.nav.about}</a></li>
             <li><a href={`/${locale}/privacy`} className={linkClass}>{t.privacy}</a></li>

@@ -10,6 +10,7 @@ import wordmark from "../../public/brand/wordmark.png";
 export function Header({ locale, dict }: { locale: Locale; dict: Dict }) {
   const links = [
     { href: `/${locale}#services`, label: dict.nav.services },
+    { href: `/${locale}#prices`, label: dict.nav.prices },
     { href: `/${locale}#portfolio`, label: dict.nav.portfolio },
     { href: `/${locale}#about`, label: dict.nav.about },
     { href: `/${locale}#contacts`, label: dict.nav.contacts },
